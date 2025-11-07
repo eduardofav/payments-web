@@ -1,0 +1,33 @@
+<div class="grid">
+    <div class="col-12" style="text-align: right;"> 
+        <p-progress-spinner ariaLabel="loading" *ngIf="mask" />
+    </div>
+</div>
+<div class="card">
+    <p-table [value]="orders()" dataKey="OrderId" [tableStyle]="{'min-width': '50rem'}">
+        <ng-template #header>
+            <tr>
+                <th>OrderId</th>
+                <th>Payment Method</th>
+                <th>Status</th>
+                <th>Amount</th>
+                <th>Fee</th>
+                <th>Actions</th>
+            </tr>
+        </ng-template>
+        <ng-template #body let-order>
+            <tr>
+                <td>{{order.OrderId}}</td>
+                <td>{{order.Method}}</td>
+                <td>{{order.Status}}</td>
+                <td>{{order.Amount | currency:'USD':'symbol':'1.2-2'}}</td>
+                <td>{{order.Fee | currency:'USD':'symbol':'1.2-2'}}</td>
+                <td>
+                    <p-button label="Pay" [raised]="true" severity="success" (click)="payOrder($event, order)" /> 
+                    &nbsp;
+                    <p-button label="Cancel" [raised]="true" severity="danger" (click)="cancelOrder($event, order)" />
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>
